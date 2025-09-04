@@ -1,0 +1,41 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("@pybind11_bazel//:build_defs.bzl", "pybind_extension")
+
+# C++ 라이브러리
+cc_library(
+    name = "ring_buffer_reader",
+    srcs = ["ring_buffer_reader.cc"],
+    hdrs = [
+        "//mirror/include:ring_buffer_reader.h",
+        "//mirror/bpf:xdp_filter_skel",
+    ],
+    deps = [
+        "//mirror/include:common_header",
+    ],
+    linkopts = ["-lbpf"],
+    visibility = ["//visibility:public"],
+)
+
+# C++ standalone 바이너리
+cc_binary(
+    name = "cpp_main",
+    srcs = ["main.cc"],
+    deps = [
+        ":ring_buffer_reader",
+    ],
+    linkopts = ["-lbpf"],
+)
+
+# pybind11 Python 확장 모듈
+pybind_extension(
+    name = "mirror_cpp",
+    srcs = [
+        "python_bindings.cc",
+        "main.cc",
+    ],
+    deps = [
+        ":ring_buffer_reader",
+    ],
+    linkopts = ["-lbpf"],
+    visibility = ["//visibility:public"],
+)

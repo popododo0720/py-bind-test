@@ -1,0 +1,17 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+# Export header files for visibility
+exports_files([
+    "common.h",
+    "ring_buffer_reader.h",
+])
+
+# 공통 헤더 파일들
+cc_library(
+    name = "common_header",
+    hdrs = [
+        "common.h",
+        "ring_buffer_reader.h",
+    ],
+    visibility = ["//visibility:public"],
+)

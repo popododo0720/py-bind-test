@@ -1,0 +1,27 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+# BPF 프로그램 컴파일
+genrule(
+    name = "xdp_filter_bpf",
+    srcs = [
+        "xdp_filter.bpf.c",
+        "vmlinux.h",
+    ],
+    outs = ["xdp_filter.bpf.o"],
+    cmd = """
+        clang -O2 -target bpf -c $(location xdp_filter.bpf.c) \
+            -g -o $@
+    """,
+    visibility = ["//visibility:public"],
+)
+
+# BPF skeleton 생성
+genrule(
+    name = "xdp_filter_skel",
+    srcs = [":xdp_filter_bpf"],
+    outs = ["xdp_filter.skel.h"],
+    cmd = """
+        bpftool gen skeleton $(location :xdp_filter_bpf) > $@
+    """,
+    visibility = ["//visibility:public"],
+)

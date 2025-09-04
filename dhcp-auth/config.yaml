@@ -1,0 +1,38 @@
+# 네트워크
+network:
+  capture_interface: "enp11s0" # 인풋 인터페이스
+  bind_interface: "enp5s0" # 반송 인터페이스
+
+# DB
+database:
+  host: "localhost"
+  port: "5432"
+  dbname: "alicedb"
+  user: "dbadmin"
+  password: "dbadminpass"
+  # 화이트리스트, 엔진모드, 유해사이트, CTAS db 동기화
+  sync_interval_seconds: 600 # 10분
+  # 등급 db 동기화
+  grade_sync_interval_seconds: 21600 # 6시간 (6 * 60 * 60)
+  connection_pool_default_size: 6 # DB 커넥션 풀 크기
+  connection_pool_max_size: 12 # DB 커넥션 풀 최대 크기
+  connect_timeout: 5 # DB 연결 타임아웃 (초)
+  statement_timeout: 10000 # SQL 실행 타임아웃 (밀리초)
+
+# 싱크홀
+sinkhole:
+  sinkhole_ip: "192.168.0.224" # 싱크홀서버 ip
+
+# Packet log 설정
+packet_log:
+  pool_size: 12500 # 풀 크기 (flush_threshold보다 2.5배 권장)
+  buffer_size: 25000 # 버퍼크기 (flush_threshold의 5배 권장)
+  flush_interval_ms: 300 # 플러시 조건 - 0.3초
+  flush_threshold: 5000 # 플러시 조건 - 5000개 차면
+  max_retries: 3 # 실패시 재시도수
+  retry_delay_ms: 200 # 실패시 대기시간
+
+# 메모리 풀 설정
+memory_pool:
+  dns_pool_size: 8096  # DNS 이벤트 메모리 풀 크기 (기본값)
+  http_pool_size: 8096  # HTTP 이벤트 메모리 풀 크기 (기본값)

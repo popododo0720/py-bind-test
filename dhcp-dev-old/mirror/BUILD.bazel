@@ -1,0 +1,10 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+# Mirror Python 바이너리ㅔ
+py_binary(
+    name = "mirror",
+    srcs = ["__init__.py", "mirror.py"],
+    deps = ["//mirror/src:mirror_cpp"],
+    main = "mirror.py",
+    visibility = ["//visibility:public"],
+)

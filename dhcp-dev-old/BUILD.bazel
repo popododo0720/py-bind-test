@@ -1,0 +1,14 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+
+# Main Python binary - calls C++ main through pybind11
+py_binary(
+    name = "main",
+    srcs = ["main.py"],
+    deps = [
+        ":mirror_lib",
+        "//mirror/src:mirror_cpp",
+    ],
+    main = "main.py",
+)
+

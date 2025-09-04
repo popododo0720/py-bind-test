@@ -1,0 +1,20 @@
+module(name = "python_bind", version = "1.0")
+
+bazel_dep(name = "rules_python", version = "0.40.0")
+bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "pybind11_bazel", version = "2.13.6")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(python_version = "3.12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "python_bind_pip",
+    python_version = "3.12",
+    requirements_lock = "//:requirements.txt",
+)
+use_repo(pip, "python_bind_pip")
+
+pybind11_extension = use_extension("@pybind11_bazel//:extension.bzl", "extension")
+use_repo(pybind11_extension, "pybind11")
